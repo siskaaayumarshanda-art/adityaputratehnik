@@ -1,17 +1,21 @@
+/* ==========================================================================
+   1. RESET & VARIABEL UTAMA
+   ========================================================================== */
 :root {
-    --primary-color: #0f2b5c;   /* Biru Corporate */
-    --secondary-color: #d32f2f; /* Merah Aksen */
-    --text-dark: #1e293b;
-    --text-light: #64748b;
-    --bg-light: #f8fafc;
+    --primary-color: #1e40af;     /* Blue Corporate */
+    --secondary-color: #0284c7;   /* Light Accent Blue */
+    --dark-color: #0f172a;        /* Dark Slate untuk Navbar/Footer */
+    --light-bg: #f8fafc;          /* Abu-abu terang */
+    --text-main: #334155;         /* Charcoal untuk keterbacaan */
+    --text-light: #64748b;        /* Muted Text */
     --white: #ffffff;
+    --font-family: 'Inter', sans-serif;
 }
 
-* {
+*, *::before, *::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    transition: all 0.3s ease;
 }
 
 html {
@@ -19,37 +23,104 @@ html {
 }
 
 body {
-    font-family: 'Inter', sans-serif;
-    color: var(--text-dark);
+    font-family: var(--font-family);
     background-color: var(--white);
+    color: var(--text-main);
+    line-height: 1.6;
     overflow-x: hidden;
 }
 
+/* ==========================================================================
+   2. UTILITIES & LAYOUT UTAMA
+   ========================================================================== */
 .container {
+    width: 100%;
     max-width: 1200px;
     margin: 0 auto;
-    padding: 0 20px;
+    padding: 0 24px;
 }
 
-/* --- NAVIGATION BAR --- */
+.section-padding {
+    padding: 80px 0;
+}
+
+.bg-light {
+    background-color: var(--light-bg);
+}
+
+.text-center {
+    text-align: center;
+}
+
+.margin-auto {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Grid System */
+.grid-two-cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.grid-three-cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+/* Header Section Accent */
+.section-header {
+    margin-bottom: 35px;
+}
+
+.section-header h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--dark-color);
+    letter-spacing: -0.5px;
+}
+
+.bar-accent {
+    width: 60px;
+    height: 4px;
+    background-color: var(--secondary-color);
+    margin-top: 10px;
+    border-radius: 2px;
+}
+
+.lead-text {
+    font-size: 1.15rem;
+    color: var(--text-light);
+    max-width: 800px;
+    line-height: 1.7;
+}
+
+/* ==========================================================================
+   3. NAVIGATION BAR (Teks Clean Minimalis)
+   ========================================================================== */
 .navbar {
-    background-color: rgba(15, 43, 92, 0.95);
-    backdrop-filter: blur(10px);
     position: fixed;
-    top: 0;
+    top: 0 !important;
+    left: 0;
     width: 100%;
     z-index: 1000;
-    padding: 10px 0;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    background-color: var(--dark-color) !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    border: none !important;
 }
 
 .nav-container {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 0 20px;
+    padding: 18px 24px !important;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    background-color: var(--dark-color) !important;
 }
 
 .logo {
@@ -57,46 +128,66 @@ body {
     align-items: center;
 }
 
-.nav-logo-img {
-    height: 50px;
-    width: auto;
-    display: block;
-    object-fit: contain;
-    filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.15));
+.logo-clean-text {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--white) !important;
+    text-decoration: none;
+    letter-spacing: 0.8px;
+    font-family: var(--font-family);
+    white-space: nowrap;
 }
 
 .nav-menu {
-    list-style: none;
     display: flex;
     align-items: center;
-    gap: 25px;
+    list-style: none;
+    gap: 32px;
 }
 
-.nav-menu a {
-    color: #e2e8f0;
+.nav-menu li a {
+    color: #cbd5e1;
     text-decoration: none;
     font-size: 0.95rem;
     font-weight: 500;
+    transition: color 0.3s ease;
 }
 
-.nav-menu a:hover {
-    color: #fca5a5;
+.nav-menu li a:hover {
+    color: var(--white);
 }
 
 .btn-nav {
-    background-color: var(--secondary-color);
-    padding: 8px 20px;
-    border-radius: 4px;
+    background-color: var(--primary-color);
     color: var(--white) !important;
-    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-weight: 600 !important;
+    transition: background-color 0.3s ease, transform 0.2s ease !important;
 }
 
 .btn-nav:hover {
-    background-color: #b71c1c;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(211, 47, 47, 0.3);
+    background-color: var(--secondary-color);
+    transform: translateY(-1px);
 }
-
+/* Pengaturan Foto Teknisi Asli Lapangan */
+.hero-bg-worker {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 48%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    z-index: 1;
+    
+    /* 1. KONTROL TRANSPARANSI UTAMA (0.0 = hilang total, 1.0 = super jelas) */
+    opacity: 0.45; 
+    
+    /* 2. EFEK GRADASI TRANSPARAN (Menyatu halus dengan background biru gelap di sebelah kiri) */
+    mask-image: linear-gradient(to left, rgba(0,0,0,1) 50%, rgba(0,0,0,0));
+    -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,1) 50%, rgba(0,0,0,0));
+}
 .nav-toggle {
     display: none;
     background: none;
@@ -106,358 +197,340 @@ body {
     cursor: pointer;
 }
 
-/* --- HERO SECTION REVISED --- */
-.hero-section { 
-    position: relative; 
-    height: 85vh; 
-    min-height: 540px; 
-    display: flex; 
-    align-items: center; 
-    justify-content: center; 
-    text-align: center; 
-    padding: 0 20px;
-    background-color: var(--primary-color);
-    margin-top: 70px;
+/* ==========================================================================
+   4. HERO SECTION (Dengan Foto Riel Teknisi)
+   ========================================================================== */
+.hero-section {
+    position: relative;
+    padding: 160px 0 100px 0;
+    background-color: #0b1120;
+    color: var(--white);
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
     overflow: hidden;
 }
 
-/* GAMBAR TEKNISI DI BACKGROUND (ABSOLUTE) */
-.hero-bg-worker {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    height: 90%; /* Tinggi gambar proporsional di dalam banner */
-    width: auto;
-    object-fit: contain;
-    opacity: 0.25; /* Transparansi lembut agar menyatu dengan warna biru */
-    z-index: 1;
-    pointer-events: none; /* Supaya tombol di atasnya tetap bisa diklik */
-    filter: grayscale(30%) contrast(110%);
-}
-
 .hero-content {
+    max-width: 650px;
     position: relative;
-    z-index: 5; /* Di atas gambar latar */
-    color: var(--white);
-    max-width: 900px;
+    z-index: 2;
+    padding: 0 24px;
 }
 
 .hero-badge {
-    background-color: var(--secondary-color);
-    padding: 6px 16px;
-    border-radius: 20px;
-    font-size: 0.8rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1px;
     display: inline-block;
-    margin-bottom: 25px;
+    background-color: rgba(2, 132, 199, 0.15);
+    color: #38bdf8;
+    border: 1px solid rgba(2, 132, 199, 0.3);
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
-.hero-content h1 {
+.hero-section h1 {
     font-size: 3rem;
     font-weight: 800;
     line-height: 1.2;
     margin-bottom: 20px;
-    letter-spacing: -0.5px;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    letter-spacing: -1px;
 }
 
-.hero-content p {
-    font-size: 1.25rem;
-    opacity: 0.95;
-    margin-bottom: 40px;
-    font-weight: 300;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+.hero-section p {
+    font-size: 1.2rem;
+    color: #94a3b8;
+    margin-bottom: 35px;
+    line-height: 1.6;
 }
 
 .hero-buttons {
     display: flex;
-    gap: 15px;
-    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
 }
 
 .btn-primary, .btn-secondary {
-    padding: 14px 32px;
+    padding: 12px 28px;
     border-radius: 6px;
     font-weight: 600;
     text-decoration: none;
-    display: inline-block;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
 }
 
 .btn-primary {
-    background-color: var(--secondary-color);
+    background-color: var(--primary-color);
     color: var(--white);
 }
 
 .btn-primary:hover {
-    background-color: #b71c1c;
-    transform: translateY(-3px);
-    box-shadow: 0 6px 20px rgba(211, 47, 47, 0.4);
+    background-color: #1d4ed8;
+    transform: translateY(-2px);
 }
 
 .btn-secondary {
     background-color: transparent;
     color: var(--white);
-    border: 2px solid var(--white);
+    border: 2px solid rgba(255, 255, 255, 0.2);
 }
 
 .btn-secondary:hover {
-    background-color: var(--white);
-    color: var(--primary-color);
-    transform: translateY(-3px);
+    background-color: rgba(255, 255, 255, 0.05);
+    border-color: var(--white);
+    transform: translateY(-2px);
 }
 
-/* --- STYLING SECTIONS --- */
-.section-padding {
-    padding: 90px 0;
+/* Pengaturan Foto Teknisi Asli Lapangan */
+.hero-bg-worker {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 48%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    z-index: 1;
+    opacity: 0.45;
+    mask-image: linear-gradient(to left, rgba(0,0,0,1) 50%, rgba(0,0,0,0));
+    -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,1) 50%, rgba(0,0,0,0));
 }
 
-.bg-light {
-    background-color: var(--bg-light);
-}
-
-.section-header {
-    margin-bottom: 45px;
-}
-
-.section-header h2 {
-    font-size: 2.2rem;
-    color: var(--primary-color);
-    font-weight: 800;
-    margin-bottom: 12px;
-}
-
-.bar-accent {
-    width: 65px;
-    height: 5px;
-    background-color: var(--secondary-color);
-    border-radius: 3px;
-}
-
-.margin-auto { margin: 0 auto; }
-.text-center { text-align: center; }
-
-.lead-text {
-    font-size: 1.2rem;
-    color: var(--text-light);
-    margin-bottom: 45px;
-    text-align: justify;
-    line-height: 1.7;
-}
-
-/* --- GRID SYSTEM --- */
-.grid-two-cols {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 30px;
-}
-
-.grid-three-cols {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 30px;
-    margin-top: 20px;
-}
-
-/* CARDS STYLING */
+/* ==========================================================================
+   5. CARDS COMPONENTS
+   ========================================================================== */
 .card {
-    background: var(--white);
+    background-color: var(--white);
     padding: 35px;
-    border-radius: 8px;
-    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.03), 0 2px 4px -1px rgba(0,0,0,0.02);
-    border: 1px solid #f1f5f9;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 12px 20px -3px rgba(0,0,0,0.08);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 20px -8px rgba(0,0,0,0.08);
 }
-
-.card-visi { border-top: 4px solid var(--primary-color); }
-.card-misi { border-top: 4px solid var(--secondary-color); }
 
 .card h3 {
     font-size: 1.4rem;
-    color: var(--primary-color);
     margin-bottom: 15px;
-    font-weight: 700;
-}
-
-/* WHY CHOOSE US CARDS */
-.card-why {
-    text-align: center;
-    padding: 40px 30px;
+    color: var(--dark-color);
 }
 
 .card-why i {
-    font-size: 2.5rem;
+    font-size: 2.2rem;
     margin-bottom: 20px;
+    display: inline-block;
 }
 
 .card-why h4 {
     font-size: 1.2rem;
-    color: var(--primary-color);
-    margin-bottom: 12px;
     font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--dark-color);
 }
 
 .card-why p {
-    font-size: 0.95rem;
     color: var(--text-light);
-    line-height: 1.6;
+    font-size: 0.95rem;
 }
 
-/* SERVICE BOX */
-.service-box { 
-    background: var(--white); 
-    padding: 45px; 
-    border-radius: 12px; 
-    box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05); 
-    border: 1px solid #e2e8f0; 
-}
-
-.service-box:hover { 
-    transform: translateY(-10px); 
-    box-shadow: 0 20px 30px -10px rgba(0,0,0,0.2); 
-    border-color: var(--primary-color); 
+/* ==========================================================================
+   6. SERVICES SECTION
+   ========================================================================== */
+.service-box {
+    background-color: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
 }
 
 .service-header-box {
+    padding: 24px 30px;
     display: flex;
     align-items: center;
-    gap: 15px;
-    margin-bottom: 25px;
+    gap: 16px;
+    color: var(--white);
 }
 
-.service-header-box i {
-    font-size: 2rem;
+.service-daya {
+    background: linear-gradient(135deg, #1e3a8a, #0f172a);
 }
 
-.service-box h3 {
-    font-size: 1.5rem;
-    color: var(--primary-color);
-    font-weight: 700;
+.service-otomasi {
+    background: linear-gradient(135deg, #0369a1, #0f172a);
 }
 
-.service-box ul {
-    list-style: none;
-}
+.service-header-box i { font-size: 1.6rem; }
+.service-header-box h3 { font-size: 1.35rem; font-weight: 700; }
+.service-box ul { list-style: none; padding: 30px; }
 
-.service-box li {
+.service-box ul li {
     position: relative;
-    padding-left: 25px;
-    margin-bottom: 15px;
-    color: var(--text-dark);
+    padding-left: 24px;
+    margin-bottom: 16px;
+    color: var(--text-main);
     font-size: 0.98rem;
-    text-align: left;
 }
 
-.service-box li::before {
-    content: "✓";
+.service-box ul li::before {
+    content: "→";
     position: absolute;
     left: 0;
     color: var(--secondary-color);
-    font-weight: 900;
+    font-weight: bold;
 }
 
-/* --- CERTIFICATION & PLN BOX --- */
+.service-box ul li:last-child { margin-bottom: 0; }
+
+/* ==========================================================================
+   7. QUALITY & REGULATION
+   ========================================================================== */
 .cert-flex-container {
     display: flex;
     justify-content: center;
-    align-items: stretch;
-    gap: 30px;
-    margin-top: 20px;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-top: 40px;
 }
 
 .iso-box, .pln-box {
-    border: 2px solid var(--primary-color);
+    background-color: var(--white);
+    border: 1px solid #e2e8f0;
     padding: 30px;
-    border-radius: 8px;
-    background: var(--bg-light);
-    flex: 1;
-    max-width: 450px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    align-items: center;
-    transition: transform 0.4s ease, box-shadow 0.4s ease;
-    min-height: 490px;
-}
-
-.iso-box:hover, .pln-box:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 12px 20px -3px rgba(0,0,0,0.08);
-}
-
-.cert-flex-container img {
+    border-radius: 12px;
     width: 100%;
-    height: 230px;
-    object-fit: contain;
-    margin: 15px 0;
-    border-radius: 4px;
-    background-color: #ffffff;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-    padding: 5px;
+    max-width: 380px;
+    text-align: center;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.03);
 }
 
 .iso-badge {
-    background: var(--primary-color);
-    color: var(--white);
-    font-weight: 800;
-    padding: 6px 20px;
-    font-size: 1.4rem;
+    background-color: #e2e8f0;
+    color: #334155;
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-weight: 700;
     display: inline-block;
-    letter-spacing: 1px;
+    font-size: 0.85rem;
+    margin-bottom: 15px;
+}
+
+.iso-box img, .pln-box img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    margin: 15px 0;
+    border-radius: 6px;
+}
+
+.iso-box h4, .pln-box h4 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--dark-color);
 }
 
 .cert-number {
     display: block;
-    margin-top: 12px;
-    font-size: 0.9rem;
-    color: var(--secondary-color);
-    font-weight: 600;
+    margin-top: 8px;
+    font-size: 0.8rem;
+    color: var(--text-light);
+    font-family: monospace;
 }
 
 .pln-tag {
-    display: block;
-    margin-top: 12px;
-    font-size: 0.9rem;
-    color: var(--primary-color);
+    display: inline-block;
+    margin-top: 10px;
+    background-color: #fee2e2;
+    color: #dc2626;
+    font-size: 0.8rem;
     font-weight: 700;
-    background-color: #fef08a;
     padding: 4px 12px;
     border-radius: 4px;
-    letter-spacing: 0.5px;
 }
 
-/* --- FOOTER --- */
-.footer-section {
-    background-color: var(--primary-color);
+/* ==========================================================================
+   8. SECTION GALERI DOKUMENTASI PROJEK
+   ========================================================================== */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    padding: 10px 0;
+}
+
+.gallery-item {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07);
+    aspect-ratio: 4 / 3;
+    background-color: #f8fafc;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+    display: block;
+}
+
+.gallery-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(15, 23, 42, 0.95));
+    padding: 20px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    height: 60%;
+}
+
+.gallery-overlay h4 {
     color: var(--white);
-    padding: 80px 0 40px 0;
-    text-align: center;
-    margin-top: 40px;
+    font-size: 1.05rem;
+    margin-bottom: 4px;
+    font-weight: 700;
+}
+
+.gallery-overlay p {
+    color: #cbd5e1;
+    font-size: 0.85rem;
+    line-height: 1.3;
+}
+
+.gallery-item:hover img { transform: scale(1.06); }
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+
+/* ==========================================================================
+   9. FOOTER & CONTACT SECTION
+   ========================================================================== */
+.footer-section {
+    background-color: var(--dark-color);
+    color: var(--white);
+    padding: 70px 0 40px 0;
 }
 
 .footer-container {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 0 20px;
+    padding: 0 24px;
+    text-align: center;
 }
 
-.footer-section h2 {
-    font-size: 2.4rem;
-    margin-bottom: 15px;
-    font-weight: 800;
-}
-
-.footer-section p {
-    opacity: 0.85;
-    max-width: 650px;
-    margin: 0 auto 35px auto;
-    font-size: 1.1rem;
-}
+.footer-section h2 { font-size: 2rem; font-weight: 800; margin-bottom: 12px; }
+.footer-section p { color: #94a3b8; max-width: 600px; margin: 0 auto 30px auto; }
 
 .btn-whatsapp {
     display: inline-flex;
@@ -465,159 +538,175 @@ body {
     gap: 10px;
     background-color: #25d366;
     color: var(--white);
-    padding: 16px 40px;
-    border-radius: 30px;
     text-decoration: none;
+    padding: 14px 30px;
+    border-radius: 50px;
     font-weight: 700;
-    font-size: 1.05rem;
-    box-shadow: 0 10px 20px rgba(37, 211, 102, 0.25);
+    box-shadow: 0 4px 14px rgba(37, 211, 102, 0.3);
+    transition: transform 0.2s ease, background-color 0.3s ease;
 }
 
-.btn-whatsapp:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 15px 25px rgba(37, 211, 102, 0.4);
-    background-color: #20ba5a;
-}
-
-.footer-divider {
-    height: 1px;
-    background-color: rgba(255,255,255,0.1);
-    margin: 60px 0 40px 0;
-}
+.btn-whatsapp:hover { background-color: #22c55e; transform: translateY(-2px); }
+.footer-divider { height: 1px; background-color: rgba(255, 255, 255, 0.1); margin: 50px 0 30px 0; }
 
 .footer-grid {
     display: flex;
     justify-content: space-between;
-    align-items: flex-end; 
+    align-items: center;
     text-align: left;
-    gap: 30px;
+    flex-wrap: wrap;
+    gap: 20px;
 }
 
-.footer-info {
-    max-width: 500px;
-}
+.footer-info p { margin: 0; font-size: 0.95rem; color: #cbd5e1; max-width: 500px; }
+.footer-right-side { display: flex; flex-direction: column; align-items: flex-end; }
 
-.footer-right-side {
+.footer-logo-container {
     display: flex;
-    flex-direction: column;
-    align-items: flex-end; 
-    gap: 15px;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
 }
 
 .footer-logo-img {
-    height: 48px;
+    height: 38px;
     width: auto;
-    display: block;
     object-fit: contain;
-    background-color: #ffffff;
-    padding: 6px 12px;
-    border-radius: 6px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    background-color: var(--white);
+    padding: 3px;
+    border-radius: 4px;
 }
 
-.footer-info p, .footer-copy p {
-    font-size: 0.9rem;
-    opacity: 0.7;
-    line-height: 1.6;
-}
+.footer-logo-text { font-size: 1rem; font-weight: 700; color: var(--white) !important; letter-spacing: 0.5px; }
+.footer-copy p { font-size: 0.85rem; color: #64748b; margin: 0; }
 
+/* ==========================================================================
+   10. SCROLL TO TOP BUTTON
+   ========================================================================== */
 #scrollTopBtn {
-    display: none;
     position: fixed;
     bottom: 30px;
     right: 30px;
-    background-color: var(--secondary-color);
-    color: white;
+    z-index: 99;
+    background-color: var(--primary-color);
+    color: var(--white);
     border: none;
-    width: 50px;
-    height: 50px;
+    width: 45px;
+    height: 45px;
     border-radius: 50%;
     cursor: pointer;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
-    font-size: 1.1rem;
-    z-index: 999;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s, transform 0.2s;
 }
 
-/* --- MOBILE RESPONSIVE --- */
+#scrollTopBtn:hover { background-color: var(--secondary-color); transform: scale(1.05); }
+
+
+
+/* ===== Global Hover Effects ===== */
+.service-box{
+    transition:transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+}
+.service-box:hover{
+    transform:translateY(-8px);
+    box-shadow:0 18px 35px rgba(0,0,0,.12);
+    border-color:var(--primary-color);
+}
+.iso-box,.pln-box{
+    transition:transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+}
+.iso-box:hover,.pln-box:hover{
+    transform:translateY(-10px);
+    box-shadow:0 18px 35px rgba(0,0,0,.12);
+    border-color:var(--secondary-color);
+}
+.iso-box img,.pln-box img{
+    transition:transform .35s ease;
+}
+.iso-box:hover img,.pln-box:hover img{
+    transform:scale(1.05);
+}
+
+
+/* ==========================================================================
+   11. MEDIA QUERIES (RESPONSIF MOBILE / TABLET)
+   ========================================================================== */
+@media (max-width: 992px) {
+    .hero-section h1 { font-size: 2.5rem; }
+    .hero-bg-worker {
+        width: 100%;
+        opacity: 0.2; /* Foto dibuat lebih tipis saat mobile agar tulisan putih di atasnya tetap terbaca tajam */
+        mask-image: linear-gradient(to top, rgba(0,0,0,1) 70%, rgba(0,0,0,0));
+        -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,1) 70%, rgba(0,0,0,0));
+    }
+}
+
 @media (max-width: 768px) {
-    .nav-container {
-        flex-direction: row;
-        justify-content: space-between;
-    }
-
-    .nav-logo-img {
-        height: 40px;
-    }
-
-    .nav-toggle {
-        display: block; 
-    }
-
+    .nav-toggle { display: block; }
     .nav-menu {
+        display: none;
         position: absolute;
         top: 100%;
         left: 0;
         width: 100%;
-        background-color: rgba(15, 43, 92, 0.98);
+        background-color: var(--dark-color);
         flex-direction: column;
-        gap: 0;
-        max-height: 0; 
-        overflow: hidden;
-        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        padding: 20px;
+        gap: 20px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
     }
+    .nav-menu.active { display: flex; }
+    .hero-section { padding-top: 130px; }
+    .hero-section h1 { font-size: 2.1rem; }
+    .footer-grid { flex-direction: column; text-align: center; }
+    .footer-info p { text-align: center; }
+    .footer-right-side { align-items: center; margin-top: 10px; }
+    .footer-logo-container { justify-content: center; }
+}
 
-    .nav-menu.active {
-        max-height: 300px;
-        padding: 15px 0;
+@media (max-width: 640px) {
+    .gallery-overlay {
+        opacity: 1;
+        background: linear-gradient(transparent, rgba(15, 23, 42, 0.85));
     }
+    /* --- TRANSISI LAYANAN UTAMA --- */
+.service-box {
+    transition: all 0.4s ease;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    background: #ffffff;
+}
 
-    .nav-menu li {
-        width: 100%;
-        text-align: center;
-    }
+.service-box:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    border-color: var(--primary-color);
+}
 
-    .nav-menu a {
-        display: block;
-        padding: 12px 0;
-    }
+/* --- TRANSISI SERTIFIKASI --- */
+.iso-box, .pln-box {
+    transition: all 0.4s ease;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    background: #ffffff;
+}
 
-    .btn-nav {
-        margin: 10px auto;
-        width: 80% !important;
-    }
+.iso-box:hover, .pln-box:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 25px rgba(0, 0, 0, 0.15);
+    border-color: var(--secondary-color);
+}
 
-    .hero-section {
-        height: auto;
-        padding: 140px 20px 80px 20px;
-        margin-top: 60px;
-    }
+.iso-box img, .pln-box img {
+    transition: transform 0.4s ease;
+}
 
-    .hero-bg-worker {
-        right: 50%;
-        transform: translateX(50%); /* Menempatkan gambar di tengah belakang saat layar HP */
-        height: 60%;
-        opacity: 0.15; /* Lebih redup di HP agar teks kecil tetap terbaca */
-    }
-
-    .hero-content h1 { font-size: 2rem; }
-    .hero-content p { font-size: 1.05rem; }
-    
-    .hero-buttons { flex-direction: column; width: 100%; max-width: 260px; margin: 0 auto; }
-    .grid-three-cols { grid-template-columns: 1fr; }
-    .cert-flex-container { flex-direction: column; }
-    
-    .footer-grid { 
-        flex-direction: column; 
-        text-align: center; 
-        align-items: center;
-        gap: 25px;
-    }
-    
-    .footer-right-side {
-        align-items: center;
-    }
-    
-    .footer-logo-img {
-        margin: 0 auto;
-    }
+.iso-box:hover img, .pln-box:hover img {
+    transform: scale(1.05);
+}
 }
